@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "FB Cookie & UID Helper — Local Converter & ID Finder",
+  "short_name": "FB Cookie Helper",
+  "version": "1.0.0",
+  "description": "Free, open-source, 100% local tool to convert Facebook cookies (JSON, Netscape, Header) and extract UID, Page ID, BM ID, and Ad Account ID. Zero network calls.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "FB Cookie & UID Helper",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "cookies",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.facebook.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none';"
+  },
+  "homepage_url": "https://www.wuyookuajing.com/en/tools/cookie-converter/"
+}

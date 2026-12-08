@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FB Cookie &amp; UID Helper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-icon" src="icons/icon-32.png" alt="" width="24" height="24">
+      <div>
+        <h1 class="brand-title">FB Cookie &amp; UID Helper</h1>
+        <p class="brand-sub" data-i18n="tagline">100% local · Zero network calls</p>
+      </div>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="zh">中</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="cookie" data-i18n="tab_cookie">Cookie Converter</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="id" data-i18n="tab_id">UID &amp; Page ID</button>
+  </nav>
+
+  <main class="main">
+    <!-- Tab 1: Cookie Converter -->
+    <section class="panel" data-panel="cookie">
+      <div class="action-bar">
+        <button type="button" class="btn btn-primary" id="btn-read-cookies" data-i18n="read_tab_cookies">Read Current FB Tab</button>
+        <div class="action-right">
+          <button type="button" class="btn btn-ghost" id="btn-sample" data-i18n="sample">Sample</button>
+          <button type="button" class="btn btn-ghost" id="btn-clear" data-i18n="clear">Clear</button>
+        </div>
+      </div>
+
+      <p class="status-msg" id="cookie-msg" role="status" aria-live="polite"></p>
+
+      <label class="field-label" for="cookie-input">
+        <span data-i18n="input_label">Input (JSON / Netscape / Header)</span>
+        <span class="meta-text" id="cookie-detected"></span>
+      </label>
+      <textarea id="cookie-input" class="code-box" rows="4" spellcheck="false" data-i18n-placeholder="input_placeholder" placeholder="Paste JSON, Netscape cookies.txt, or Cookie header string, or click Read Current FB Tab..."></textarea>
+
+      <div class="diag-card" id="cookie-diag" hidden>
+        <div class="diag-top">
+          <span class="diag-summary" id="cookie-summary"></span>
+          <span class="meta-text" id="cookie-stats"></span>
+        </div>
+        <div class="uid-row" id="cookie-uid-row" hidden>
+          <span class="uid-label">UID (c_user)</span>
+          <code class="uid-val" id="cookie-uid"></code>
+          <button type="button" class="btn-mini" id="btn-copy-uid" data-i18n="copy">Copy</button>
+        </div>
+        <div class="pills" id="cookie-pills"></div>
+      </div>
+
+      <div class="controls-row">
+        <div class="seg" role="group" aria-label="Target format">
+          <button type="button" class="seg-btn is-active" data-format="json">JSON</button>
+          <button type="button" class="seg-btn" data-format="netscape">Netscape</button>
+          <button type="button" class="seg-btn" data-format="header">Header</button>
+        </div>
+      </div>
+
+      <div class="checks-row">
+        <label class="chk"><input type="checkbox" id="chk-only-fb" checked><span data-i18n="opt_only_fb">FB domains only</span></label>
+        <label class="chk"><input type="checkbox" id="chk-skip-expired"><span data-i18n="opt_skip_expired">Skip expired</span></label>
+        <label class="chk"><input type="checkbox" id="chk-compact"><span data-i18n="opt_compact">Minify JSON</span></label>
+      </div>
+
+      <label class="field-label" for="cookie-output">
+        <span data-i18n="output_label">Converted Output</span>
+      </label>
+      <textarea id="cookie-output" class="code-box code-out" rows="5" readonly spellcheck="false"></textarea>
+
+      <div class="footer-actions">
+        <button type="button" class="btn btn-primary" id="btn-copy-out" disabled data-i18n="copy_output">Copy Output</button>
+        <button type="button" class="btn btn-line" id="btn-download" disabled data-i18n="download">Download</button>
+      </div>
+    </section>
+
+    <!-- Tab 2: UID & Page ID Extractor -->
+    <section class="panel" data-panel="id" hidden>
+      <div class="action-bar">
+        <button type="button" class="btn btn-primary" id="btn-inspect-tab" data-i18n="inspect_tab">Inspect Current FB Tab</button>
+        <button type="button" class="btn btn-ghost" id="btn-id-clear" data-i18n="clear">Clear</button>
+      </div>
+
+      <p class="status-msg" id="id-msg" role="status" aria-live="polite"></p>
+
+      <label class="field-label" for="id-input">
+        <span data-i18n="id_input_label">Or paste Facebook URL / Page HTML / Cookie</span>
+      </label>
+      <textarea id="id-input" class="code-box" rows="3" spellcheck="false" data-i18n-placeholder="id_placeholder" placeholder="https://www.facebook.com/profile.php?id=1000... or Business Manager / Ads Manager URL"></textarea>
+
+      <div class="id-list" id="id-results"></div>
+      <p class="empty-hint" id="id-empty" data-i18n="id_empty">Click Inspect Current FB Tab on any Facebook page, or paste a Facebook URL / snippet above.</p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span class="foot-note" data-i18n="foot_note">Free · MIT Open Source · Offline</span>
+    <nav class="foot-links" aria-label="Web tools">
+      <a id="link-cookie" href="https://www.wuyookuajing.com/en/tools/cookie-converter/" target="_blank" rel="noopener" data-i18n="link_cookie">Web Converter</a>
+      <a id="link-uid" href="https://www.wuyookuajing.com/en/tools/facebook-check/" target="_blank" rel="noopener" data-i18n="link_uid">UID Checker</a>
+      <a id="link-2fa" href="https://www.wuyookuajing.com/en/tools/2fa/" target="_blank" rel="noopener" data-i18n="link_2fa">2FA Tool</a>
+    </nav>
+  </footer>
+
+  <script src="lib/cookie-core.js"></script>
+  <script src="lib/id-extractor.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

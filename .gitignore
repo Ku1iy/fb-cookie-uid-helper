@@ -1,0 +1,12 @@
+# Build artifacts
+dist/
+
+# Local internal project notes & agent worklogs (never push to public GitHub)
+.agents/
+AGENTS.md
+
+# OS / editor / Python caches
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
