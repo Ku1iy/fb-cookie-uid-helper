@@ -7,15 +7,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EXT_DIR = ROOT / "extension"
 DIST_DIR = ROOT / "dist"
+CWS_NAME_MAX = 75
+CWS_DESCRIPTION_MAX = 132
 
 
 def build_package() -> Path:
     """
-    校验 manifest.json 与图标文件后，把 extension/ 打成版本化 ZIP 包。
-    Validate manifest.json and icon assets, then package extension/ into a versioned ZIP file.
+    校验 manifest.json、字段长度上限与图标文件后，把 extension/ 打成版本化 ZIP 包。
+    Validate manifest.json, Chrome Web Store field length limits, and icon assets, then package extension/ into a versioned ZIP file.
 
     :return: 生成的 ZIP 文件绝对路径 / Absolute path to the generated ZIP archive.
     :raises FileNotFoundError: 缺少 manifest.json 或声明的图标时抛出 / Raised when manifest.json or a declared icon is missing.
+    :raises ValueError: manifest.json 的 name 或 description 超出 Chrome Web Store 长度上限时抛出 / Raised when name or description exceeds Chrome Web Store limits.
 
     调用示例 / Usage example:
     # >>> build_package()
@@ -25,6 +28,12 @@ def build_package() -> Path:
         raise FileNotFoundError(f"Missing manifest: {manifest_path}")
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    name = str(manifest.get("name", ""))
+    description = str(manifest.get("description", ""))
+    if len(name) > CWS_NAME_MAX:
+        raise ValueError(f"manifest name too long: {len(name)} > {CWS_NAME_MAX}")
+    if len(description) > CWS_DESCRIPTION_MAX:
+        raise ValueError(f"manifest description too long: {len(description)} > {CWS_DESCRIPTION_MAX}")
     version = manifest["version"]
     for icon_rel in manifest.get("icons", {}).values():
         icon_file = EXT_DIR / icon_rel
