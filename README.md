@@ -12,6 +12,12 @@ A free, lightweight, open-source Chrome extension (Manifest V3) for converting F
 - **Bilingual UI (EN / 中文)**: Switch between English and Simplified Chinese inside the popup.
 - **Zero Network Calls by Design**: Enforces `connect-src 'none'` in `manifest.json` Content Security Policy. No backend server, no API keys, no analytics, no telemetry, no cloud storage.
 
+## Screenshots
+
+| Cookie Converter (JSON / Validation) | UID, Page ID, BM ID & Ad Account ID |
+|---|---|
+| ![Cookie Converter](store/screenshots/01-cookie-json.png) | ![UID & Page ID Finder](store/screenshots/03-uid-page-id.png) |
+
 ## Permissions Explained
 
 This extension follows strict least-privilege design (no `<all_urls>`, no background service worker, no persistent content scripts):
