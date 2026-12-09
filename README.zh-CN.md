@@ -1,6 +1,6 @@
 # FB Cookie & UID Helper
 
-[English](README.md) · [隐私政策](PRIVACY.md) · [开源协议 (MIT)](LICENSE)
+[Chrome 应用商店一键安装](https://chromewebstore.google.com/detail/fglabidaiaemjbehijgkpbdccmmmphho) · [English](README.md) · [隐私政策](PRIVACY.md) · [开源协议 (MIT)](LICENSE)
 
 免费、免 Key、MIT 开源的极简 Chrome 扩展（Manifest V3）：用于纯本地 **Facebook Cookie 格式互转（JSON / Netscape `cookies.txt` / Header）**，以及快捷提取 **登录账号 UID（`c_user`）、个人号 UID、公共主页 Page ID、BM ID 与广告账户 ID**。**100% 浏览器本地计算，零联网请求。**
 
@@ -20,7 +20,13 @@
 - `cookies` + `https://*.facebook.com/*`：仅在你点击「读取当前 FB 标签页」或「提取当前 FB 页面 ID」时只读获取当前 Facebook 标签页 Cookie，绝不修改或上传；
 - `scripting`：仅在你点击「提取当前 FB 页面 ID」时，在当前 Facebook 标签页执行一次只读元数据提取。
 
-## 本地加载使用
+## 安装使用
+
+### 方式一：Chrome 应用商店一键安装（推荐）
+
+前往 Chrome 应用商店官方页面直接添加：**[FB Cookie & UID Helper — Chrome 应用商店](https://chromewebstore.google.com/detail/fglabidaiaemjbehijgkpbdccmmmphho)**。
+
+### 方式二：源码本地加载
 
 1. 下载本仓库代码；
 2. 打开 Chrome 访问 `chrome://extensions/`，开启右上角「开发者模式」；

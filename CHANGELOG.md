@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.1] - 2026-12-09
+
+### Changed
+- Antigravity added the approved official Chrome Web Store install link (`https://chromewebstore.google.com/detail/fglabidaiaemjbehijgkpbdccmmmphho`) to `README.md` and `README.zh-CN.md`.
+
 ## [1.0.0] - 2026-12-08
 
 ### Added

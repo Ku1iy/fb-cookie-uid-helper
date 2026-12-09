@@ -1,6 +1,6 @@
 # FB Cookie & UID Helper
 
-[简体中文](README.zh-CN.md) · [Privacy Policy](PRIVACY.md) · [License (MIT)](LICENSE)
+[Install from Chrome Web Store](https://chromewebstore.google.com/detail/fglabidaiaemjbehijgkpbdccmmmphho) · [简体中文](README.zh-CN.md) · [Privacy Policy](PRIVACY.md) · [License (MIT)](LICENSE)
 
 A free, lightweight, open-source Chrome extension (Manifest V3) for converting Facebook cookies between **JSON**, **Netscape `cookies.txt`**, and **HTTP `Cookie` header** formats, and extracting **Account UID (`c_user`)**, **Profile UID**, **Page ID**, **Business Manager ID**, and **Ad Account ID** — **100% locally in your browser with zero network requests**.
 
@@ -28,7 +28,13 @@ This extension follows strict least-privilege design (no `<all_urls>`, no backgr
 | `cookies` + `https://*.facebook.com/*` | Reads cookies for the current Facebook tab only when you click **Read Current FB Tab** or **Inspect Current FB Tab**. Never modifies cookies and never runs in the background. |
 | `scripting` | Runs a short, read-only script on the active Facebook tab only when you click **Inspect Current FB Tab** to find numeric Page / Profile / BM IDs in already-loaded page metadata. |
 
-## Install Manually (Load Unpacked)
+## Install
+
+### Option 1: Chrome Web Store (Recommended)
+
+Install directly from the official listing: **[FB Cookie & UID Helper on Chrome Web Store](https://chromewebstore.google.com/detail/fglabidaiaemjbehijgkpbdccmmmphho)**.
+
+### Option 2: Load Unpacked (Manual / Audit from Source)
 
 1. Clone or download this repository.
 2. Open Chrome and navigate to `chrome://extensions/`.
