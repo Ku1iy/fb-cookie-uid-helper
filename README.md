@@ -1,8 +1,8 @@
 # FB Cookie & UID Helper
 
-[Install from Chrome Web Store](https://chromewebstore.google.com/detail/fglabidaiaemjbehijgkpbdccmmmphho) · [简体中文](README.zh-CN.md) · [Privacy Policy](PRIVACY.md) · [License (MIT)](LICENSE)
+[Chrome Web Store](https://chromewebstore.google.com/detail/fglabidaiaemjbehijgkpbdccmmmphho) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/fb-cookie-uid-helper-%E2%80%94-/kgffgoiahimopoppppilljeaonkmigjd) · [简体中文](README.zh-CN.md) · [Privacy Policy](PRIVACY.md) · [License (MIT)](LICENSE)
 
-A free, lightweight, open-source Chrome extension (Manifest V3) for converting Facebook cookies between **JSON**, **Netscape `cookies.txt`**, and **HTTP `Cookie` header** formats, and extracting **Account UID (`c_user`)**, **Profile UID**, **Page ID**, **Business Manager ID**, and **Ad Account ID** — **100% locally in your browser with zero network requests**.
+A free, lightweight, open-source browser extension for **Google Chrome** and **Microsoft Edge** (Manifest V3) for converting Facebook cookies between **JSON**, **Netscape `cookies.txt`**, and **HTTP `Cookie` header** formats, and extracting **Account UID (`c_user`)**, **Profile UID**, **Page ID**, **Business Manager ID**, and **Ad Account ID** — **100% locally in your browser with zero network requests**.
 
 ## Features
 
@@ -30,9 +30,10 @@ This extension follows strict least-privilege design (no `<all_urls>`, no backgr
 
 ## Install
 
-### Option 1: Chrome Web Store (Recommended)
+### Option 1: Official Browser Extension Stores (Recommended)
 
-Install directly from the official listing: **[FB Cookie & UID Helper on Chrome Web Store](https://chromewebstore.google.com/detail/fglabidaiaemjbehijgkpbdccmmmphho)**.
+- **Google Chrome**: **[FB Cookie & UID Helper on Chrome Web Store](https://chromewebstore.google.com/detail/fglabidaiaemjbehijgkpbdccmmmphho)**
+- **Microsoft Edge**: **[FB Cookie & UID Helper on Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/fb-cookie-uid-helper-%E2%80%94-/kgffgoiahimopoppppilljeaonkmigjd)**
 
 ### Option 2: Load Unpacked (Manual / Audit from Source)
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.0.3] - 2026-12-14
+
+### Changed
+- Antigravity added the approved official Microsoft Edge Add-ons store listing link (`https://microsoftedge.microsoft.com/addons/detail/fb-cookie-uid-helper-%E2%80%94-/kgffgoiahimopoppppilljeaonkmigjd`, verified `In the Store` with publisher `WuYoo`) to `README.md` and `README.zh-CN.md` alongside the Chrome Web Store install link.
+
+## [1.0.2] - 2026-12-11
+
+### Added
+- Antigravity generated the Microsoft Edge Add-ons `300×300` store icon (`store/edge-logo-300.png`) using `scripts/generate_icons.py` and added the copy-ready Microsoft Partner Center submission sheet (`store/EDGE_ADDONS.md`) reusing `dist/fb-cookie-uid-helper-v1.0.0.zip` and existing screenshots (`store/screenshots/01-03.png`) for the `$0` free Edge Add-ons developer program.
+
 ## [1.0.1] - 2026-12-09
 
 ### Changed
