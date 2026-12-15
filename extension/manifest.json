@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "FB Cookie & UID Helper — Local Converter & ID Finder",
   "short_name": "FB Helper",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Free, open-source local tool to convert Facebook cookies (JSON, Netscape, Header) & extract UID, Page ID, BM ID. Zero network.",
   "icons": {
     "16": "icons/icon-16.png",

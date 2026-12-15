@@ -48,6 +48,7 @@
       no_cookies_found: 'No Facebook cookies found in this browser profile.',
       read_ok: 'Loaded {n} cookies locally from current Facebook tab.',
       read_err: 'Unable to read tab cookies: {err}',
+      host_perm_denied: 'Permission for facebook.com was not granted. Allow access or paste cookies below offline.',
       inspect_not_fb: 'Current tab is not facebook.com. Open any Facebook profile/Page/BM, or paste a URL below.',
       inspect_ok: 'Found {n} ID(s) locally on current page.',
       inspect_none: 'No numeric UID / Page ID / BM ID found on this page.',
@@ -104,6 +105,7 @@
       no_cookies_found: '当前浏览器配置中未读到 Facebook Cookie。',
       read_ok: '已在本地读取当前 Facebook 标签页共 {n} 条 Cookie。',
       read_err: '读取失败：{err}',
+      host_perm_denied: '未授予 facebook.com 页面权限；你可以允许权限，或直接在下方粘贴离线解析。',
       inspect_not_fb: '当前标签页不是 facebook.com，请打开主页/个号/BM 页面，或在下方粘贴网址解析。',
       inspect_ok: '已在当前页面本地提取到 {n} 个 ID。',
       inspect_none: '当前页面未匹配到数字 UID、Page ID 或 BM ID。',
@@ -330,9 +332,35 @@
     }
   }
 
+  const extApi = typeof browser !== 'undefined' ? browser : typeof chrome !== 'undefined' ? chrome : null;
+  const FB_HOST_PERM = { origins: ['https://*.facebook.com/*'] };
+  let hasFbHostPerm = true;
+
+  async function refreshHostPermState() {
+    if (!extApi || !extApi.permissions || typeof extApi.permissions.contains !== 'function') return;
+    try {
+      hasFbHostPerm = Boolean(await extApi.permissions.contains(FB_HOST_PERM));
+    } catch {
+      hasFbHostPerm = true;
+    }
+  }
+
+  async function ensureFbHostPermFromGesture() {
+    if (hasFbHostPerm || !extApi || !extApi.permissions || typeof extApi.permissions.request !== 'function') {
+      return true;
+    }
+    try {
+      const granted = await extApi.permissions.request(FB_HOST_PERM);
+      hasFbHostPerm = Boolean(granted);
+      return hasFbHostPerm;
+    } catch {
+      return false;
+    }
+  }
+
   async function getActiveFacebookTab() {
-    if (typeof chrome === 'undefined' || !chrome.tabs) return null;
-    const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (!extApi || !extApi.tabs) return null;
+    const tabs = await extApi.tabs.query({ active: true, currentWindow: true });
     const tab = tabs && tabs[0];
     if (!tab || !tab.url) return null;
     try {
@@ -345,13 +373,17 @@
   }
 
   async function readFacebookCookies(tab) {
-    if (typeof chrome === 'undefined' || !chrome.cookies) return [];
-    const store = await chrome.cookies.getAll({ url: tab.url });
+    if (!extApi || !extApi.cookies) return [];
+    const store = await extApi.cookies.getAll({ url: tab.url });
     return store || [];
   }
 
   $('btn-read-cookies').addEventListener('click', async () => {
     setMsg(cookieMsg, '');
+    if (!(await ensureFbHostPermFromGesture())) {
+      setMsg(cookieMsg, t('host_perm_denied'), true);
+      return;
+    }
     const tab = await getActiveFacebookTab();
     if (!tab) {
       setMsg(cookieMsg, t('not_fb_tab'), true);
@@ -462,6 +494,10 @@
 
   $('btn-inspect-tab').addEventListener('click', async () => {
     setMsg(idMsg, '');
+    if (!(await ensureFbHostPermFromGesture())) {
+      setMsg(idMsg, t('host_perm_denied'), true);
+      return;
+    }
     const tab = await getActiveFacebookTab();
     if (!tab) {
       setMsg(idMsg, t('inspect_not_fb'), true);
@@ -474,8 +510,8 @@
       const fromCookie = cUserUid ? [{ type: 'account_uid', id: cUserUid, source: 'cookie:c_user' }] : [];
 
       let fromDom = [];
-      if (typeof chrome !== 'undefined' && chrome.scripting && tab.id) {
-        const res = await chrome.scripting.executeScript({
+      if (extApi && extApi.scripting && tab.id) {
+        const res = await extApi.scripting.executeScript({
           target: { tabId: tab.id },
           func: inspectDomOnPage,
         });
@@ -540,5 +576,6 @@
     });
   });
 
+  refreshHostPermState();
   applyLang();
 })();

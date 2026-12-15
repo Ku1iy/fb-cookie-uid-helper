@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.4] - 2026-12-15
+
+### Added
+- Antigravity added Firefox Add-ons (AMO) Manifest V3 build support to `scripts/build_zip.py` (`--target chromium|firefox|all`), injecting `browser_specific_settings.gecko` (`id: "fb-cookie-uid-helper@wuyookuajing.com"`, `strict_min_version: "140.0"`, `data_collection_permissions.required: ["none"]`) and AMO's 45-character-compliant display name (`FB Cookie & UID Helper — Converter & Finder`), plus `store/FIREFOX_AMO.md` submission sheet.
+
+### Changed
+- Antigravity updated `extension/manifest.json` to `1.0.1` and enhanced `extension/popup.js` with `browser`/`chrome` dual-namespace support and user-gesture `permissions.request` handling for Firefox MV3 optional `https://*.facebook.com/*` host permissions (no behavior change on Chrome/Edge).
+
 ## [1.0.3] - 2026-12-14
 
 ### Changed
