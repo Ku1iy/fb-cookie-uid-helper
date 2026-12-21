@@ -1,8 +1,8 @@
 # FB Cookie & UID Helper
 
-[Chrome 应用商店](https://chromewebstore.google.com/detail/fglabidaiaemjbehijgkpbdccmmmphho) · [Microsoft Edge 加载项](https://microsoftedge.microsoft.com/addons/detail/fb-cookie-uid-helper-%E2%80%94-/kgffgoiahimopoppppilljeaonkmigjd) · [English](README.md) · [隐私政策](PRIVACY.md) · [开源协议 (MIT)](LICENSE)
+[Chrome 应用商店](https://chromewebstore.google.com/detail/fglabidaiaemjbehijgkpbdccmmmphho) · [Microsoft Edge 加载项](https://microsoftedge.microsoft.com/addons/detail/fb-cookie-uid-helper-%E2%80%94-/kgffgoiahimopoppppilljeaonkmigjd) · [Firefox 附加组件](https://addons.mozilla.org/en-US/firefox/addon/fb-cookie-uid-helper/) · [English](README.md) · [隐私政策](PRIVACY.md) · [开源协议 (MIT)](LICENSE)
 
-免费、免 Key、MIT 开源的极简 **Chrome / Microsoft Edge** 浏览器扩展（Manifest V3）：用于纯本地 **Facebook Cookie 格式互转（JSON / Netscape `cookies.txt` / Header）**，以及快捷提取 **登录账号 UID（`c_user`）、个人号 UID、公共主页 Page ID、BM ID 与广告账户 ID**。**100% 浏览器本地计算，零联网请求。**
+免费、免 Key、MIT 开源的极简 **Chrome / Microsoft Edge / Firefox** 浏览器扩展（Manifest V3）：用于纯本地 **Facebook Cookie 格式互转（JSON / Netscape `cookies.txt` / Header）**，以及快捷提取 **登录账号 UID（`c_user`）、个人号 UID、公共主页 Page ID、BM ID 与广告账户 ID**。**100% 浏览器本地计算，零联网请求。**
 
 ## 核心功能
 
@@ -26,6 +26,7 @@
 
 - **Google Chrome**：**[FB Cookie & UID Helper — Chrome 应用商店](https://chromewebstore.google.com/detail/fglabidaiaemjbehijgkpbdccmmmphho)**
 - **Microsoft Edge**：**[FB Cookie & UID Helper — Microsoft Edge 加载项](https://microsoftedge.microsoft.com/addons/detail/fb-cookie-uid-helper-%E2%80%94-/kgffgoiahimopoppppilljeaonkmigjd)**
+- **Mozilla Firefox**（140 及以上）：**[FB Cookie & UID Helper — Firefox 附加组件](https://addons.mozilla.org/en-US/firefox/addon/fb-cookie-uid-helper/)**。首次点击「读取当前 FB 标签页」或「提取当前 FB 页面 ID」时，Firefox 会弹窗请你允许访问 `facebook.com`，允许前不会读取任何内容。
 
 ### 方式二：源码本地加载
 

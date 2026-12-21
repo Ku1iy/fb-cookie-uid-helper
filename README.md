@@ -1,8 +1,8 @@
 # FB Cookie & UID Helper
 
-[Chrome Web Store](https://chromewebstore.google.com/detail/fglabidaiaemjbehijgkpbdccmmmphho) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/fb-cookie-uid-helper-%E2%80%94-/kgffgoiahimopoppppilljeaonkmigjd) · [简体中文](README.zh-CN.md) · [Privacy Policy](PRIVACY.md) · [License (MIT)](LICENSE)
+[Chrome Web Store](https://chromewebstore.google.com/detail/fglabidaiaemjbehijgkpbdccmmmphho) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/fb-cookie-uid-helper-%E2%80%94-/kgffgoiahimopoppppilljeaonkmigjd) · [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/fb-cookie-uid-helper/) · [简体中文](README.zh-CN.md) · [Privacy Policy](PRIVACY.md) · [License (MIT)](LICENSE)
 
-A free, lightweight, open-source browser extension for **Google Chrome** and **Microsoft Edge** (Manifest V3) for converting Facebook cookies between **JSON**, **Netscape `cookies.txt`**, and **HTTP `Cookie` header** formats, and extracting **Account UID (`c_user`)**, **Profile UID**, **Page ID**, **Business Manager ID**, and **Ad Account ID** — **100% locally in your browser with zero network requests**.
+A free, lightweight, open-source browser extension for **Google Chrome**, **Microsoft Edge**, and **Mozilla Firefox** (Manifest V3) for converting Facebook cookies between **JSON**, **Netscape `cookies.txt`**, and **HTTP `Cookie` header** formats, and extracting **Account UID (`c_user`)**, **Profile UID**, **Page ID**, **Business Manager ID**, and **Ad Account ID** — **100% locally in your browser with zero network requests**.
 
 ## Features
 
@@ -34,6 +34,7 @@ This extension follows strict least-privilege design (no `<all_urls>`, no backgr
 
 - **Google Chrome**: **[FB Cookie & UID Helper on Chrome Web Store](https://chromewebstore.google.com/detail/fglabidaiaemjbehijgkpbdccmmmphho)**
 - **Microsoft Edge**: **[FB Cookie & UID Helper on Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/fb-cookie-uid-helper-%E2%80%94-/kgffgoiahimopoppppilljeaonkmigjd)**
+- **Mozilla Firefox** (140 or later): **[FB Cookie & UID Helper on Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/fb-cookie-uid-helper/)**. The first time you click **Read Current FB Tab** or **Inspect Current FB Tab**, Firefox asks you to allow access to `facebook.com`; nothing runs until you allow it.
 
 ### Option 2: Load Unpacked (Manual / Audit from Source)
 

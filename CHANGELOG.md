@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.5] - 2026-12-21
+
+### Changed
+- Claude added the approved official Firefox Add-ons listing link (`https://addons.mozilla.org/en-US/firefox/addon/fb-cookie-uid-helper/`, verified `public`, version `1.0.1`) to `README.md` and `README.zh-CN.md`, listed Mozilla Firefox (140 or later) as a supported browser, and noted that Firefox asks for `facebook.com` access on the first click of **Read Current FB Tab** / **Inspect Current FB Tab**. No extension code changes.
+
 ## [1.0.4] - 2026-12-15
 
 ### Added
